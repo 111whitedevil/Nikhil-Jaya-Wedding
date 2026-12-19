@@ -49,18 +49,19 @@
       height: 38px;
       border-radius: 50%;
       border: 1px solid var(--gold);
-      background: rgba(244, 234, 219, 0.9);
+      background: rgba(244, 234, 219, 0.92);
       color: var(--brown);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       font-size: 15px;
+      box-shadow: 0 4px 12px rgba(78, 54, 41, 0.15);
     }
 
     @media (max-width: 460px) { .audio-btn { right: 16px; } }
 
-    /* Tap to Open Overlay (Animated GIF Background) */
+    /* Tap to Open Overlay - Matching first card */
     .cover-overlay {
       position: fixed;
       inset: 0;
@@ -71,7 +72,8 @@
       align-items: center;
       justify-content: flex-end;
       text-align: center;
-      padding: 40px 28px 70px;
+      padding: 40px 28px 64px;
+      cursor: pointer;
       transition: opacity 0.9s ease, visibility 0.9s ease;
     }
 
@@ -81,23 +83,38 @@
       pointer-events: none;
     }
 
-    .tap-btn {
-      padding: 12px 32px;
-      border: 1px solid var(--brown);
-      background: rgba(78, 54, 41, 0.92);
-      color: #fffaf3;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      border-radius: 30px;
-      cursor: pointer;
-      animation: pulse 2s infinite;
+    .tap-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(78, 54, 41, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      position: relative;
+      animation: ripple 2s infinite;
     }
 
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(184, 146, 90, 0.55); }
-      50% { box-shadow: 0 0 0 12px rgba(184, 146, 90, 0); }
+    .tap-circle::after {
+      content: "";
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(78, 54, 41, 0.4);
+    }
+
+    .tap-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--brown);
+      letter-spacing: 1px;
+    }
+
+    @keyframes ripple {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(184, 146, 90, 0.45); transform: scale(1); }
+      50% { box-shadow: 0 0 0 14px rgba(184, 146, 90, 0); transform: scale(1.04); }
     }
 
     /* Typography helpers */
@@ -157,7 +174,7 @@
       background: var(--bg-sand);
     }
 
-    /* Hero Section with Animated GIF Background */
+    /* Hero Section */
     .hero {
       min-height: 92vh;
       display: flex;
@@ -209,15 +226,17 @@
       margin: 8px 0 2px;
     }
 
-    /* Scratch to Reveal (Auto-fades around 35%) */
+    /* Scratch to Reveal */
     .scratch-wrap {
       position: relative;
       width: 100%;
       max-width: 340px;
-      height: 180px;
+      height: 185px;
       margin: 22px auto 0;
       border-radius: 14px;
       border: 2px solid var(--gold);
+      outline: 1px solid rgba(184, 146, 90, 0.35);
+      outline-offset: -7px;
       background: var(--bg-cream);
       overflow: hidden;
     }
@@ -301,7 +320,7 @@
 
     .dot.active { background: var(--brown); border-color: var(--brown); }
 
-    /* Countdown - NO white boxes, straight on beige */
+    /* Countdown */
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -325,7 +344,7 @@
       margin-top: 6px;
     }
 
-    /* Timeline (Date Left, Line Center, Details Right) */
+    /* Timeline */
     .timeline {
       max-width: 360px;
       margin: 26px auto 0;
@@ -384,7 +403,7 @@
       line-height: 1.35;
     }
 
-    /* Event Cards - NO white box fill, transparent double border */
+    /* Event Cards */
     .event-card {
       background: transparent;
       border: 1px solid var(--gold-soft);
@@ -447,6 +466,7 @@
       height: 190px;
       object-fit: cover;
       margin: 18px 0;
+      border-radius: 4px;
     }
 
     .venue-card .map-btn { color: #fff; border-color: #d6bc98; }
@@ -522,7 +542,7 @@
 <body class="locked">
 
   <!-- Background Music -->
-  <audio id="bgMusic" loop>
+  <audio id="bgMusic" loop preload="auto">
     <source src="wedding-music.mp3" type="audio/mpeg" />
   </audio>
 
@@ -530,13 +550,8 @@
 
   <!-- Tap to Open Overlay -->
   <div class="cover-overlay" id="coverOverlay">
-    <div style="font-family:'Great Vibes',cursive; font-size:44px; color:var(--brown); margin-bottom:6px;">
-      Nikhil &amp; Jaya
-    </div>
-    <p style="font-family:'Montserrat',sans-serif; font-size:10px; letter-spacing:2.5px; text-transform:uppercase; color:var(--brown-light); margin-bottom:22px;">
-      17 – 19 January 2027 • Orchha, M.P.
-    </p>
-    <button class="tap-btn" id="openBtn">Tap to Open</button>
+    <div class="tap-circle"></div>
+    <div class="tap-text">tap to open</div>
   </div>
 
   <main class="app">
@@ -590,7 +605,7 @@
 
     <img class="floral-strip" src="floral-divider.png" alt="" />
 
-    <!-- PHOTO SLIDER (Real Couple Photos) -->
+    <!-- PHOTO SLIDER -->
     <section>
       <div class="eyebrow">Our Story</div>
       <div class="script-title">Moments, softly held</div>
@@ -606,7 +621,7 @@
       </div>
     </section>
 
-    <!-- LIVE COUNTDOWN (No boxes) -->
+    <!-- LIVE COUNTDOWN -->
     <section class="alt">
       <div class="eyebrow">Until the Gathbandhan</div>
       <div class="script-title">Counting every heartbeat</div>
@@ -627,6 +642,11 @@
       <div class="line-divider">◇</div>
 
       <div class="timeline">
+        <div class="tl-row">
+          <div class="tl-date">16<br />January<br />2027</div>
+          <div class="tl-axis"><div class="tl-dot"></div></div>
+          <div class="tl-desc">Sukhmani Sahib &amp; Mehndi — Blessings and colours at our residence.</div>
+        </div>
         <div class="tl-row">
           <div class="tl-date">17<br />January<br />2027</div>
           <div class="tl-axis"><div class="tl-dot"></div></div>
@@ -652,6 +672,18 @@
       <div class="eyebrow">The Festivities</div>
       <div class="script-title">Days filled with joy</div>
       <div class="line-divider">◇</div>
+
+      <div class="event-card">
+        <div class="event-title">Sukhmani Sahib</div>
+        <div class="event-meta">16.01.27 • 11:00 AM</div>
+        <div class="event-venue" style="margin-bottom:0;">At our residence</div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-title">Mehndi</div>
+        <div class="event-meta">16.01.27 • 02:00 PM</div>
+        <div class="event-venue" style="margin-bottom:0;">At our residence</div>
+      </div>
 
       <div class="event-card">
         <div class="event-title">Janeu Ceremony</div>
@@ -763,26 +795,41 @@
       document.addEventListener('contextmenu', e => e.preventDefault());
     }
 
-    // 1. Tap to Open & Music
+    // 1. Tap to Open & Reliable Mobile Music Playback
     const coverOverlay = document.getElementById('coverOverlay');
-    const openBtn = document.getElementById('openBtn');
     const bgMusic = document.getElementById('bgMusic');
     const audioToggle = document.getElementById('audioToggle');
     let isPlaying = false;
 
-    openBtn.addEventListener('click', () => {
+    function playMusic() {
+      const playPromise = bgMusic.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          isPlaying = true;
+          audioToggle.textContent = '🔊';
+        }).catch(() => {
+          isPlaying = false;
+          audioToggle.textContent = '🔇';
+        });
+      }
+    }
+
+    function openInvite() {
       coverOverlay.classList.add('hidden');
       document.body.classList.remove('locked');
-      bgMusic.play().then(() => { isPlaying = true; audioToggle.textContent = '🔊'; }).catch(() => {});
-    });
+      playMusic();
+    }
 
-    audioToggle.addEventListener('click', () => {
+    coverOverlay.addEventListener('click', openInvite);
+
+    audioToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
       if (isPlaying) {
         bgMusic.pause();
         audioToggle.textContent = '🔇';
         isPlaying = false;
       } else {
-        bgMusic.play().then(() => { audioToggle.textContent = '🔊'; isPlaying = true; }).catch(() => {});
+        playMusic();
       }
     });
 
@@ -798,7 +845,7 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // 3. Scratch to Reveal (AUTO-REVEALS AT 35%!)
+    // 3. Scratch to Reveal (Auto-reveals at 35%)
     const canvas = document.getElementById('scratchCanvas');
     const ctx = canvas.getContext('2d');
     let revealed = false;
