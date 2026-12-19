@@ -18,7 +18,10 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y proximity;
+    }
 
     body {
       background: #d8c6ae;
@@ -186,9 +189,31 @@
       background: var(--bg-sand);
     }
 
-    /* =============================================
-       TWO FULL-SCREEN PAGES WITH SAME BACKGROUND
-       ============================================= */
+    /* ============================================================
+       SEAMLESS TWO-PAGE ROYAL WRAPPER (SAME BACKGROUND, NO CUT!)
+       ============================================================ */
+    .royal-stage {
+      position: relative;
+    }
+
+    .royal-bg-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      background:
+        linear-gradient(180deg, rgba(244,234,219,0.22) 0%, rgba(244,234,219,0.45) 50%, rgba(244,234,219,0.32) 100%),
+        url('hero-bg.gif') center/cover no-repeat;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .royal-pages-content {
+      position: relative;
+      z-index: 2;
+      margin-top: -100vh;
+    }
+
     .royal-page {
       min-height: 100vh;
       display: flex;
@@ -196,23 +221,40 @@
       justify-content: center;
       align-items: center;
       padding: 64px 28px;
-      background:
-        linear-gradient(180deg, rgba(244,234,219,0.22) 0%, rgba(244,234,219,0.48) 50%, rgba(244,234,219,0.32) 100%),
-        url('hero-bg.gif') center/cover no-repeat;
+      background: transparent;
       position: relative;
-      overflow: hidden;
+      scroll-snap-align: start;
     }
 
-    /* Scroll Fade + Slide Transition */
+    /* Soft Gradient Bridge at bottom of Page 2 */
+    .royal-stage::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background: linear-gradient(to bottom, transparent, var(--bg-cream));
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Smooth Scroll Transition (Fade + Scale + Slide) */
     .reveal {
       opacity: 0;
-      transform: translateY(34px);
-      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(38px) scale(0.96);
+      filter: blur(2px);
+      transition:
+        opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.85s ease;
+      will-change: opacity, transform, filter;
     }
 
     .reveal.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
+      filter: blur(0);
     }
 
     .invocation {
@@ -619,79 +661,85 @@
 
   <main class="app">
 
-    <!-- PAGE 1: FULL SCREEN HERO (Same Royal Background) -->
-    <section class="royal-page" id="page1">
-      <div class="reveal visible">
-        <div class="invocation">
-          Shri Ganeshaya Namah<br />
-          Jai Jhulelal<br />
-          Waheguru Ji
-        </div>
-        <p style="font-size:13.5px; font-style:italic; color:var(--brown-light);">
-          In the name of God, the most gracious, the remover of obstacles.
-        </p>
+    <!-- SEAMLESS STICKY ROYAL BACKGROUND STAGE (PAGE 1 + PAGE 2) -->
+    <div class="royal-stage">
+      <div class="royal-bg-sticky"></div>
 
-        <div class="hero-sub" style="margin-top:20px;">We request the honour of your presence at the wedding of</div>
-
-        <div class="couple-name">Nikhil</div>
-        <div class="eyebrow" style="font-size:8.5px; margin-bottom:2px;">Grandson of</div>
-        <div class="parents">Smt. Kanta Devi &amp; Late Shri Laxman Das Phulwani</div>
-        <div class="parents">Son of Smt. Suman &amp; Shri Rajesh Phulwani</div>
-
-        <div class="amp">&amp;</div>
-
-        <div class="couple-name">Jaya</div>
-        <div class="eyebrow" style="font-size:8.5px; margin-bottom:2px;">Granddaughter of</div>
-        <div class="parents">Smt. Ramlali &amp; Late Shri Gaurishankar Vyas</div>
-        <div class="parents">Daughter of Smt. Neelam &amp; Shri Rajendra Vyas</div>
-
-        <div class="hero-sub" style="margin-top:18px;">
-          As they begin their forever in faith and love.
-        </div>
-      </div>
-      <div class="scroll-hint">Scroll ↓</div>
-    </section>
-
-    <!-- PAGE 2: FULL SCREEN SCRATCH TO REVEAL (Same Royal Background + Smooth Transition) -->
-    <section class="royal-page" id="page2">
-      <div class="reveal" style="width:100%;">
-        <div class="eyebrow">A Date to Hold Close</div>
-        <div class="script-title">Our forever begins</div>
-
-        <div class="scratch-frame">
-          <!-- Ornate Corner Flourishes -->
-          <svg class="corner tl" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M2 24V10C2 5.6 5.6 2 10 2h14"/>
-            <path d="M6 18c0-6.6 5.4-12 12-12"/>
-            <circle cx="9" cy="9" r="2" fill="currentColor"/>
-          </svg>
-          <svg class="corner tr" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M2 24V10C2 5.6 5.6 2 10 2h14"/>
-            <path d="M6 18c0-6.6 5.4-12 12-12"/>
-            <circle cx="9" cy="9" r="2" fill="currentColor"/>
-          </svg>
-          <svg class="corner bl" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M2 24V10C2 5.6 5.6 2 10 2h14"/>
-            <path d="M6 18c0-6.6 5.4-12 12-12"/>
-            <circle cx="9" cy="9" r="2" fill="currentColor"/>
-          </svg>
-          <svg class="corner br" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M2 24V10C2 5.6 5.6 2 10 2h14"/>
-            <path d="M6 18c0-6.6 5.4-12 12-12"/>
-            <circle cx="9" cy="9" r="2" fill="currentColor"/>
-          </svg>
-
-          <div class="scratch-wrap">
-            <div class="scratch-content">
-              <div class="eyebrow" style="margin-bottom:2px;">You're Invited!</div>
-              <div class="scratch-date">January 18, 2027</div>
-              <div class="scratch-time">Monday • Barat Departs at 08:00 PM</div>
+      <div class="royal-pages-content">
+        <!-- PAGE 1: FULL SCREEN HERO -->
+        <section class="royal-page" id="page1">
+          <div class="reveal visible">
+            <div class="invocation">
+              Shri Ganeshaya Namah<br />
+              Jai Jhulelal<br />
+              Waheguru Ji
             </div>
-            <canvas id="scratchCanvas"></canvas>
+            <p style="font-size:13.5px; font-style:italic; color:var(--brown-light);">
+              In the name of God, the most gracious, the remover of obstacles.
+            </p>
+
+            <div class="hero-sub" style="margin-top:20px;">We request the honour of your presence at the wedding of</div>
+
+            <div class="couple-name">Nikhil</div>
+            <div class="eyebrow" style="font-size:8.5px; margin-bottom:2px;">Grandson of</div>
+            <div class="parents">Smt. Kanta Devi &amp; Late Shri Laxman Das Phulwani</div>
+            <div class="parents">Son of Smt. Suman &amp; Shri Rajesh Phulwani</div>
+
+            <div class="amp">&amp;</div>
+
+            <div class="couple-name">Jaya</div>
+            <div class="eyebrow" style="font-size:8.5px; margin-bottom:2px;">Granddaughter of</div>
+            <div class="parents">Smt. Ramlali &amp; Late Shri Gaurishankar Vyas</div>
+            <div class="parents">Daughter of Smt. Neelam &amp; Shri Rajendra Vyas</div>
+
+            <div class="hero-sub" style="margin-top:18px;">
+              As they begin their forever in faith and love.
+            </div>
           </div>
-        </div>
+          <div class="scroll-hint">Scroll ↓</div>
+        </section>
+
+        <!-- PAGE 2: FULL SCREEN SCRATCH TO REVEAL -->
+        <section class="royal-page" id="page2">
+          <div class="reveal" style="width:100%;">
+            <div class="eyebrow">A Date to Hold Close</div>
+            <div class="script-title">Our forever begins</div>
+
+            <div class="scratch-frame">
+              <svg class="corner tl" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 24V10C2 5.6 5.6 2 10 2h14"/>
+                <path d="M6 18c0-6.6 5.4-12 12-12"/>
+                <circle cx="9" cy="9" r="2" fill="currentColor"/>
+              </svg>
+              <svg class="corner tr" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 24V10C2 5.6 5.6 2 10 2h14"/>
+                <path d="M6 18c0-6.6 5.4-12 12-12"/>
+                <circle cx="9" cy="9" r="2" fill="currentColor"/>
+              </svg>
+              <svg class="corner bl" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 24V10C2 5.6 5.6 2 10 2h14"/>
+                <path d="M6 18c0-6.6 5.4-12 12-12"/>
+                <circle cx="9" cy="9" r="2" fill="currentColor"/>
+              </svg>
+              <svg class="corner br" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 24V10C2 5.6 5.6 2 10 2h14"/>
+                <path d="M6 18c0-6.6 5.4-12 12-12"/>
+                <circle cx="9" cy="9" r="2" fill="currentColor"/>
+              </svg>
+
+              <div class="scratch-wrap">
+                <div class="scratch-content">
+                  <div class="eyebrow" style="margin-bottom:2px;">You're Invited!</div>
+                  <div class="scratch-date">January 18, 2027</div>
+                  <div class="scratch-time">Monday • Barat Departs at 08:00 PM</div>
+                </div>
+                <canvas id="scratchCanvas"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
 
     <div class="floral-wrap">
       <img class="floral-strip" src="floral-divider.png" alt="" />
@@ -937,15 +985,17 @@
       }
     });
 
-    // 2. Smooth Scroll Reveal Transitions
+    // 2. Smooth Scroll Reveal Transitions (re-triggers smoothly)
     const revealItems = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
+        } else if (entry.target.closest('.royal-page')) {
+          entry.target.classList.remove('visible');
         }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.22 });
     revealItems.forEach(el => observer.observe(el));
 
     // 3. Live Countdown Timer
