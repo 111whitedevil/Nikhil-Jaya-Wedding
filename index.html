@@ -186,74 +186,103 @@
       background: var(--bg-sand);
     }
 
-    /* Starting Royal Frame wrapper (Hero + Scratch to Reveal) */
-    .opening-frame {
-      background:
-        linear-gradient(180deg, rgba(244,234,219,0.22) 0%, rgba(244,234,219,0.45) 55%, rgba(231,216,195,0.68) 100%),
-        url('hero-bg.gif') center top / cover no-repeat;
-    }
-
-    .opening-frame section {
-      background: transparent;
-    }
-
-    .hero {
-      min-height: 82vh;
+    /* =============================================
+       TWO FULL-SCREEN PAGES WITH SAME BACKGROUND
+       ============================================= */
+    .royal-page {
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 80px 26px 32px;
+      align-items: center;
+      padding: 64px 28px;
+      background:
+        linear-gradient(180deg, rgba(244,234,219,0.22) 0%, rgba(244,234,219,0.48) 50%, rgba(244,234,219,0.32) 100%),
+        url('hero-bg.gif') center/cover no-repeat;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Scroll Fade + Slide Transition */
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .invocation {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 600;
-      line-height: 1.45;
-      margin-bottom: 10px;
+      line-height: 1.4;
+      margin-bottom: 6px;
     }
 
     .hero-sub {
       font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
+      font-size: 9.5px;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--brown-light);
-      margin: 14px 0 8px;
+      margin: 12px 0 6px;
     }
 
     .couple-name {
       font-family: 'Great Vibes', cursive;
-      font-size: 48px;
+      font-size: 46px;
       color: var(--brown);
       line-height: 1.1;
-      margin: 4px 0 6px;
+      margin: 2px 0 4px;
     }
 
     .parents {
-      font-size: 15px;
+      font-size: 14.5px;
       font-style: italic;
       color: var(--brown-light);
-      line-height: 1.4;
-      max-width: 320px;
-      margin: 0 auto 4px;
+      line-height: 1.35;
+      max-width: 300px;
+      margin: 0 auto 2px;
     }
 
     .amp {
       font-family: 'Great Vibes', cursive;
-      font-size: 32px;
+      font-size: 30px;
       color: var(--gold);
-      margin: 8px 0 2px;
+      margin: 6px 0 2px;
     }
 
-    /* Ornate Frame for Scratch to Reveal */
+    .scroll-hint {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--brown-light);
+      animation: bounce 1.8s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 6px); }
+    }
+
+    /* Ornate Frame for Scratch to Reveal (Page 2) */
     .scratch-frame {
       position: relative;
-      max-width: 356px;
-      margin: 22px auto 0;
+      width: 100%;
+      max-width: 336px;
+      margin: 18px auto 0;
       padding: 12px;
       border: 1.5px solid var(--gold);
       border-radius: 18px;
-      background: rgba(244, 234, 219, 0.55);
+      background: rgba(244, 234, 219, 0.72);
       box-shadow: 0 10px 28px rgba(78, 54, 41, 0.14);
     }
 
@@ -282,7 +311,7 @@
     .scratch-wrap {
       position: relative;
       width: 100%;
-      height: 180px;
+      height: 175px;
       border-radius: 12px;
       border: 1.5px solid var(--gold);
       background: rgba(244, 234, 219, 0.96);
@@ -300,7 +329,7 @@
     }
 
     .scratch-date {
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 600;
       color: var(--brown);
       margin: 4px 0;
@@ -308,7 +337,7 @@
 
     .scratch-time {
       font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
+      font-size: 10.5px;
       letter-spacing: 1px;
       color: var(--brown-light);
     }
@@ -571,36 +600,6 @@
       color: var(--brown);
       margin-bottom: 8px;
     }
-
-    /* Watermark Overlay & Badge */
-    #paymentWatermark {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      pointer-events: none;
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='180'><text x='50%25' y='50%25' fill='rgba(78,54,41,0.16)' font-size='20' font-family='Montserrat, sans-serif' font-weight='600' text-anchor='middle' transform='rotate(-30 130 90)'>Full payment due</text></svg>");
-      background-repeat: repeat;
-      display: none;
-    }
-
-    #paymentBadge {
-      position: fixed;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10000;
-      background: rgba(78, 54, 41, 0.92);
-      color: #fff;
-      padding: 6px 16px;
-      border-radius: 20px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      pointer-events: none;
-      display: none;
-      white-space: nowrap;
-    }
   </style>
 </head>
 <body class="locked">
@@ -620,39 +619,42 @@
 
   <main class="app">
 
-    <!-- OPENING ROYAL BORDER (Covers Hero + Scratch to Reveal, before Photos) -->
-    <div class="opening-frame">
-      <section class="hero">
+    <!-- PAGE 1: FULL SCREEN HERO (Same Royal Background) -->
+    <section class="royal-page" id="page1">
+      <div class="reveal visible">
         <div class="invocation">
           Shri Ganeshaya Namah<br />
           Jai Jhulelal<br />
           Waheguru Ji
         </div>
-        <p style="font-size:14px; font-style:italic; color:var(--brown-light);">
+        <p style="font-size:13.5px; font-style:italic; color:var(--brown-light);">
           In the name of God, the most gracious, the remover of obstacles.
         </p>
 
-        <div class="hero-sub" style="margin-top:24px;">We request the honour of your presence at the wedding of</div>
+        <div class="hero-sub" style="margin-top:20px;">We request the honour of your presence at the wedding of</div>
 
         <div class="couple-name">Nikhil</div>
-        <div class="eyebrow" style="font-size:9px; margin-bottom:2px;">Grandson of</div>
+        <div class="eyebrow" style="font-size:8.5px; margin-bottom:2px;">Grandson of</div>
         <div class="parents">Smt. Kanta Devi &amp; Late Shri Laxman Das Phulwani</div>
         <div class="parents">Son of Smt. Suman &amp; Shri Rajesh Phulwani</div>
 
         <div class="amp">&amp;</div>
 
         <div class="couple-name">Jaya</div>
-        <div class="eyebrow" style="font-size:9px; margin-bottom:2px;">Granddaughter of</div>
+        <div class="eyebrow" style="font-size:8.5px; margin-bottom:2px;">Granddaughter of</div>
         <div class="parents">Smt. Ramlali &amp; Late Shri Gaurishankar Vyas</div>
         <div class="parents">Daughter of Smt. Neelam &amp; Shri Rajendra Vyas</div>
 
-        <div class="hero-sub" style="margin-top:24px;">
+        <div class="hero-sub" style="margin-top:18px;">
           As they begin their forever in faith and love.
         </div>
-      </section>
+      </div>
+      <div class="scroll-hint">Scroll ↓</div>
+    </section>
 
-      <!-- SCRATCH TO REVEAL WITH ORNATE BORDER -->
-      <section style="padding-top:16px; padding-bottom:52px;">
+    <!-- PAGE 2: FULL SCREEN SCRATCH TO REVEAL (Same Royal Background + Smooth Transition) -->
+    <section class="royal-page" id="page2">
+      <div class="reveal" style="width:100%;">
         <div class="eyebrow">A Date to Hold Close</div>
         <div class="script-title">Our forever begins</div>
 
@@ -688,15 +690,15 @@
             <canvas id="scratchCanvas"></canvas>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
     <div class="floral-wrap">
       <img class="floral-strip" src="floral-divider.png" alt="" />
     </div>
 
     <!-- PHOTO SLIDER (All 6 Photos) -->
-    <section>
+    <section class="reveal">
       <div class="eyebrow">Our Story</div>
       <div class="script-title">Moments, softly held</div>
       <div class="line-divider">◇</div>
@@ -715,7 +717,7 @@
     </section>
 
     <!-- LIVE COUNTDOWN -->
-    <section class="alt">
+    <section class="alt reveal">
       <div class="eyebrow">Until the Gathbandhan</div>
       <div class="script-title">Counting every heartbeat</div>
       <div class="line-divider">◇</div>
@@ -729,7 +731,7 @@
     </section>
 
     <!-- TIMELINE -->
-    <section class="alt" style="padding-top:10px;">
+    <section class="alt reveal" style="padding-top:10px;">
       <div class="eyebrow">The Celebration</div>
       <div class="script-title">Our Vivah day</div>
       <div class="line-divider">◇</div>
@@ -773,7 +775,7 @@
     </div>
 
     <!-- FESTIVITIES -->
-    <section>
+    <section class="reveal">
       <div class="eyebrow">The Festivities</div>
       <div class="script-title">Days filled with joy</div>
       <div class="line-divider">◇</div>
@@ -835,7 +837,7 @@
     </div>
 
     <!-- BLESSING QUOTE -->
-    <section>
+    <section class="reveal">
       <div class="eyebrow">With All Our Hearts</div>
       <div class="script-title" style="font-size:34px; line-height:1.3;">
         Two souls. One heart.<br />
@@ -851,7 +853,7 @@
     </div>
 
     <!-- VENUE CARD -->
-    <section class="alt">
+    <section class="alt reveal">
       <div class="venue-card">
         <div class="eyebrow">The Venue</div>
         <div class="line-divider" style="margin:12px auto;">◇</div>
@@ -864,7 +866,7 @@
     </section>
 
     <!-- DRESS CODE (Sky Blue & White) -->
-    <section>
+    <section class="reveal">
       <div class="eyebrow">Dress Code</div>
       <div class="script-title">Sky Blue &amp; White</div>
       <p style="font-size:17px; color:var(--brown-light); max-width:340px; margin:0 auto;">
@@ -896,19 +898,7 @@
 
   </main>
 
-  <!-- Watermark Elements -->
-  <div id="paymentWatermark"></div>
-  <div id="paymentBadge">Sample Copy • Not For Sharing</div>
-
   <script>
-    // PAYMENT SWITCH: Payment aane par 'false' kar dena
-    const SHOW_WATERMARK = true;
-    if (SHOW_WATERMARK) {
-      document.getElementById('paymentWatermark').style.display = 'block';
-      document.getElementById('paymentBadge').style.display = 'block';
-      document.addEventListener('contextmenu', e => e.preventDefault());
-    }
-
     // 1. Tap to Open & Reliable Mobile Music Playback
     const coverOverlay = document.getElementById('coverOverlay');
     const bgMusic = document.getElementById('bgMusic');
@@ -947,7 +937,18 @@
       }
     });
 
-    // 2. Live Countdown Timer
+    // 2. Smooth Scroll Reveal Transitions
+    const revealItems = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+    revealItems.forEach(el => observer.observe(el));
+
+    // 3. Live Countdown Timer
     const targetDate = new Date('2027-01-18T20:00:00+05:30').getTime();
     function updateCountdown() {
       const diff = Math.max(0, targetDate - Date.now());
@@ -959,7 +960,7 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // 3. Scratch to Reveal (Auto-reveals at 35%)
+    // 4. Scratch to Reveal (Auto-reveals at 35%)
     const canvas = document.getElementById('scratchCanvas');
     const ctx = canvas.getContext('2d');
     let revealed = false;
@@ -1014,7 +1015,7 @@
     window.addEventListener('touchend', () => scratching = false);
     canvas.addEventListener('touchmove', scratch, { passive: true });
 
-    // 4. Photo Slider (6 Photos)
+    // 5. Photo Slider (6 Photos)
     const slides = document.querySelectorAll('.slide');
     const dotsContainer = document.getElementById('dotsContainer');
     let current = 0;
