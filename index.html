@@ -61,7 +61,7 @@
 
     @media (max-width: 460px) { .audio-btn { right: 16px; } }
 
-    /* Tap to Open Overlay - Matching first card */
+    /* Tap to Open Overlay */
     .cover-overlay {
       position: fixed;
       inset: 0;
@@ -92,7 +92,6 @@
       align-items: center;
       justify-content: center;
       margin: 0 auto 14px;
-      position: relative;
       animation: ripple 2s infinite;
     }
 
@@ -155,16 +154,29 @@
       background: var(--gold-soft);
     }
 
+    /* Seamless Floral Divider */
     .floral-strip {
-      width: 100%;
-      max-width: 420px;
+      width: 92%;
+      max-width: 390px;
       display: block;
-      margin: 0 auto;
+      margin: -6px auto;
       pointer-events: none;
+      mix-blend-mode: multiply;
+      height: auto;
+    }
+
+    .floral-wrap {
+      background: var(--bg-cream);
+      padding: 4px 0;
+      overflow: hidden;
+    }
+
+    .floral-wrap.alt {
+      background: var(--bg-sand);
     }
 
     section {
-      padding: 46px 24px;
+      padding: 42px 24px;
       text-align: center;
       position: relative;
       background: var(--bg-cream);
@@ -174,16 +186,23 @@
       background: var(--bg-sand);
     }
 
-    /* Hero Section */
+    /* Starting Royal Frame wrapper (Hero + Scratch to Reveal) */
+    .opening-frame {
+      background:
+        linear-gradient(180deg, rgba(244,234,219,0.22) 0%, rgba(244,234,219,0.45) 55%, rgba(231,216,195,0.68) 100%),
+        url('hero-bg.gif') center top / cover no-repeat;
+    }
+
+    .opening-frame section {
+      background: transparent;
+    }
+
     .hero {
-      min-height: 92vh;
+      min-height: 82vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 90px 26px 56px;
-      background:
-        linear-gradient(180deg, rgba(244,234,219,0.28) 0%, rgba(244,234,219,0.52) 60%, rgba(231,216,195,0.85) 100%),
-        url('hero-bg.gif') center/cover no-repeat;
+      padding: 80px 26px 32px;
     }
 
     .invocation {
@@ -226,18 +245,47 @@
       margin: 8px 0 2px;
     }
 
-    /* Scratch to Reveal */
+    /* Ornate Frame for Scratch to Reveal */
+    .scratch-frame {
+      position: relative;
+      max-width: 356px;
+      margin: 22px auto 0;
+      padding: 12px;
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      background: rgba(244, 234, 219, 0.55);
+      box-shadow: 0 10px 28px rgba(78, 54, 41, 0.14);
+    }
+
+    .scratch-frame::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(184, 146, 90, 0.65);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .corner {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      z-index: 5;
+      pointer-events: none;
+      color: var(--gold);
+    }
+    .corner.tl { top: -2px; left: -2px; }
+    .corner.tr { top: -2px; right: -2px; transform: scaleX(-1); }
+    .corner.bl { bottom: -2px; left: -2px; transform: scaleY(-1); }
+    .corner.br { bottom: -2px; right: -2px; transform: scale(-1, -1); }
+
     .scratch-wrap {
       position: relative;
       width: 100%;
-      max-width: 340px;
-      height: 185px;
-      margin: 22px auto 0;
-      border-radius: 14px;
-      border: 2px solid var(--gold);
-      outline: 1px solid rgba(184, 146, 90, 0.35);
-      outline-offset: -7px;
-      background: var(--bg-cream);
+      height: 180px;
+      border-radius: 12px;
+      border: 1.5px solid var(--gold);
+      background: rgba(244, 234, 219, 0.96);
       overflow: hidden;
     }
 
@@ -275,7 +323,7 @@
       transition: opacity 0.7s ease;
     }
 
-    /* Photo Slider */
+    /* Photo Slider (6 Photos) */
     .slider-wrap {
       position: relative;
       width: 100%;
@@ -398,9 +446,9 @@
     }
 
     .tl-desc {
-      font-size: 20px;
+      font-size: 18px;
       color: var(--brown);
-      line-height: 1.35;
+      line-height: 1.4;
     }
 
     /* Event Cards */
@@ -471,24 +519,40 @@
 
     .venue-card .map-btn { color: #fff; border-color: #d6bc98; }
 
-    /* Dress Code Swatches */
+    /* Dress Code Swatches (Sky Blue & White only) */
     .swatches {
       display: flex;
       justify-content: center;
-      gap: 10px;
-      margin-top: 22px;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .swatch-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
     }
 
     .swatch {
-      width: 48px;
-      height: 48px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.7);
+      border: 2px solid var(--gold-soft);
+      box-shadow: 0 4px 12px rgba(78, 54, 41, 0.1);
+    }
+
+    .swatch-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--brown-light);
     }
 
     /* Footer */
     footer {
-      padding: 46px 24px 70px;
+      padding: 40px 24px 70px;
       text-align: center;
       background: var(--bg-cream);
     }
@@ -556,56 +620,82 @@
 
   <main class="app">
 
-    <!-- HERO SECTION -->
-    <section class="hero">
-      <div class="invocation">
-        Shri Ganeshaya Namah<br />
-        Jai Jhulelal<br />
-        Waheguru Ji
-      </div>
-      <p style="font-size:14px; font-style:italic; color:var(--brown-light);">
-        In the name of God, the most gracious, the remover of obstacles.
-      </p>
-
-      <div class="hero-sub" style="margin-top:24px;">We request the honour of your presence at the wedding of</div>
-
-      <div class="couple-name">Nikhil</div>
-      <div class="eyebrow" style="font-size:9px; margin-bottom:2px;">Grandson of</div>
-      <div class="parents">Smt. Kanta Devi &amp; Late Shri Laxman Das Phulwani</div>
-      <div class="parents">Son of Smt. Suman &amp; Shri Rajesh Phulwani</div>
-
-      <div class="amp">&amp;</div>
-
-      <div class="couple-name">Jaya</div>
-      <div class="eyebrow" style="font-size:9px; margin-bottom:2px;">Granddaughter of</div>
-      <div class="parents">Smt. Ramlali &amp; Late Shri Gaurishankar Vyas</div>
-      <div class="parents">Daughter of Smt. Neelam &amp; Shri Rajendra Vyas</div>
-
-      <div class="hero-sub" style="margin-top:24px;">
-        As they begin their forever in faith and love.
-      </div>
-    </section>
-
-    <img class="floral-strip" src="floral-divider.png" alt="" />
-
-    <!-- SCRATCH TO REVEAL -->
-    <section class="alt">
-      <div class="eyebrow">A Date to Hold Close</div>
-      <div class="script-title">Our forever begins</div>
-
-      <div class="scratch-wrap">
-        <div class="scratch-content">
-          <div class="eyebrow" style="margin-bottom:2px;">You're Invited!</div>
-          <div class="scratch-date">January 18, 2027</div>
-          <div class="scratch-time">Monday • Barat Departs at 08:00 PM</div>
+    <!-- OPENING ROYAL BORDER (Covers Hero + Scratch to Reveal, before Photos) -->
+    <div class="opening-frame">
+      <section class="hero">
+        <div class="invocation">
+          Shri Ganeshaya Namah<br />
+          Jai Jhulelal<br />
+          Waheguru Ji
         </div>
-        <canvas id="scratchCanvas"></canvas>
-      </div>
-    </section>
+        <p style="font-size:14px; font-style:italic; color:var(--brown-light);">
+          In the name of God, the most gracious, the remover of obstacles.
+        </p>
 
-    <img class="floral-strip" src="floral-divider.png" alt="" />
+        <div class="hero-sub" style="margin-top:24px;">We request the honour of your presence at the wedding of</div>
 
-    <!-- PHOTO SLIDER -->
+        <div class="couple-name">Nikhil</div>
+        <div class="eyebrow" style="font-size:9px; margin-bottom:2px;">Grandson of</div>
+        <div class="parents">Smt. Kanta Devi &amp; Late Shri Laxman Das Phulwani</div>
+        <div class="parents">Son of Smt. Suman &amp; Shri Rajesh Phulwani</div>
+
+        <div class="amp">&amp;</div>
+
+        <div class="couple-name">Jaya</div>
+        <div class="eyebrow" style="font-size:9px; margin-bottom:2px;">Granddaughter of</div>
+        <div class="parents">Smt. Ramlali &amp; Late Shri Gaurishankar Vyas</div>
+        <div class="parents">Daughter of Smt. Neelam &amp; Shri Rajendra Vyas</div>
+
+        <div class="hero-sub" style="margin-top:24px;">
+          As they begin their forever in faith and love.
+        </div>
+      </section>
+
+      <!-- SCRATCH TO REVEAL WITH ORNATE BORDER -->
+      <section style="padding-top:16px; padding-bottom:52px;">
+        <div class="eyebrow">A Date to Hold Close</div>
+        <div class="script-title">Our forever begins</div>
+
+        <div class="scratch-frame">
+          <!-- Ornate Corner Flourishes -->
+          <svg class="corner tl" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M2 24V10C2 5.6 5.6 2 10 2h14"/>
+            <path d="M6 18c0-6.6 5.4-12 12-12"/>
+            <circle cx="9" cy="9" r="2" fill="currentColor"/>
+          </svg>
+          <svg class="corner tr" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M2 24V10C2 5.6 5.6 2 10 2h14"/>
+            <path d="M6 18c0-6.6 5.4-12 12-12"/>
+            <circle cx="9" cy="9" r="2" fill="currentColor"/>
+          </svg>
+          <svg class="corner bl" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M2 24V10C2 5.6 5.6 2 10 2h14"/>
+            <path d="M6 18c0-6.6 5.4-12 12-12"/>
+            <circle cx="9" cy="9" r="2" fill="currentColor"/>
+          </svg>
+          <svg class="corner br" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M2 24V10C2 5.6 5.6 2 10 2h14"/>
+            <path d="M6 18c0-6.6 5.4-12 12-12"/>
+            <circle cx="9" cy="9" r="2" fill="currentColor"/>
+          </svg>
+
+          <div class="scratch-wrap">
+            <div class="scratch-content">
+              <div class="eyebrow" style="margin-bottom:2px;">You're Invited!</div>
+              <div class="scratch-date">January 18, 2027</div>
+              <div class="scratch-time">Monday • Barat Departs at 08:00 PM</div>
+            </div>
+            <canvas id="scratchCanvas"></canvas>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="floral-wrap">
+      <img class="floral-strip" src="floral-divider.png" alt="" />
+    </div>
+
+    <!-- PHOTO SLIDER (All 6 Photos) -->
     <section>
       <div class="eyebrow">Our Story</div>
       <div class="script-title">Moments, softly held</div>
@@ -616,6 +706,9 @@
           <div class="slide active"><img src="photo1.jpg" alt="Nikhil and Jaya 1" /></div>
           <div class="slide"><img src="photo2.jpg" alt="Nikhil and Jaya 2" /></div>
           <div class="slide"><img src="photo3.jpg" alt="Nikhil and Jaya 3" /></div>
+          <div class="slide"><img src="photo4.jpg" alt="Nikhil and Jaya 4" /></div>
+          <div class="slide"><img src="photo5.jpg" alt="Nikhil and Jaya 5" /></div>
+          <div class="slide"><img src="photo6.jpg" alt="Nikhil and Jaya 6" /></div>
         </div>
         <div class="dots" id="dotsContainer"></div>
       </div>
@@ -645,17 +738,27 @@
         <div class="tl-row">
           <div class="tl-date">16<br />January<br />2027</div>
           <div class="tl-axis"><div class="tl-dot"></div></div>
-          <div class="tl-desc">Sukhmani Sahib &amp; Mehndi — Blessings and colours at our residence.</div>
+          <div class="tl-desc">
+            <strong>11:00 AM</strong> – Sukhmani Sahib<br />
+            <strong>02:00 PM</strong> – Mehndi<br />
+            <span style="font-size:15px; color:var(--brown-light);">At our residence</span>
+          </div>
         </div>
         <div class="tl-row">
           <div class="tl-date">17<br />January<br />2027</div>
           <div class="tl-axis"><div class="tl-dot"></div></div>
-          <div class="tl-desc">Janeu Ceremony, Ring Ceremony &amp; Sangeet — Let the festivities begin!</div>
+          <div class="tl-desc">
+            <strong>10:00 AM</strong> – Janeu Ceremony<br />
+            <strong>08:00 PM</strong> – Ring Ceremony &amp; Sangeet Night
+          </div>
         </div>
         <div class="tl-row">
           <div class="tl-date">18<br />January<br />2027</div>
           <div class="tl-axis"><div class="tl-dot"></div></div>
-          <div class="tl-desc">Haldi, Baraat &amp; Wedding Ceremony — Two hearts unite as one.</div>
+          <div class="tl-desc">
+            <strong>09:00 AM</strong> – Haldi Carnival<br />
+            <strong>08:00 PM</strong> – Baraat, Wedding &amp; Dinner
+          </div>
         </div>
         <div class="tl-row">
           <div class="tl-date">19<br />January<br />2027</div>
@@ -665,7 +768,9 @@
       </div>
     </section>
 
-    <img class="floral-strip" src="floral-divider.png" alt="" />
+    <div class="floral-wrap">
+      <img class="floral-strip" src="floral-divider.png" alt="" />
+    </div>
 
     <!-- FESTIVITIES -->
     <section>
@@ -687,7 +792,7 @@
 
       <div class="event-card">
         <div class="event-title">Janeu Ceremony</div>
-        <div class="event-meta">17th Jan 2027 • Morning Rituals</div>
+        <div class="event-meta">17th Jan 2027 • 10:00 AM</div>
         <div class="event-venue">The Royal Garden &amp; Resort</div>
         <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=The+Royal+Garden+%26+Resort+Orchha+Tigela+MP">View on Google Maps</a>
       </div>
@@ -725,7 +830,9 @@
       </div>
     </section>
 
-    <img class="floral-strip" src="floral-divider.png" alt="" />
+    <div class="floral-wrap">
+      <img class="floral-strip" src="floral-divider.png" alt="" />
+    </div>
 
     <!-- BLESSING QUOTE -->
     <section>
@@ -739,7 +846,9 @@
       </p>
     </section>
 
-    <img class="floral-strip" src="floral-divider.png" alt="" />
+    <div class="floral-wrap alt">
+      <img class="floral-strip" src="floral-divider.png" alt="" />
+    </div>
 
     <!-- VENUE CARD -->
     <section class="alt">
@@ -754,23 +863,28 @@
       </div>
     </section>
 
-    <!-- DRESS CODE -->
+    <!-- DRESS CODE (Sky Blue & White) -->
     <section>
       <div class="eyebrow">Dress Code</div>
-      <div class="script-title">Sky blue for carnival</div>
+      <div class="script-title">Sky Blue &amp; White</div>
       <p style="font-size:17px; color:var(--brown-light); max-width:340px; margin:0 auto;">
-        Traditional or formal attire is encouraged. Sarees, lehengas, anarkalis, sherwanis, kurtas, suits, and formal dresses are all welcome. We kindly ask guests to avoid overly casual attire and white or ivory.
+        We would love to see you dressed in shades of sky blue and white for the carnival.
       </p>
       <div class="swatches">
-        <div class="swatch" style="background:#7a1c28;" title="Maroon"></div>
-        <div class="swatch" style="background:#1c4730;" title="Forest Green"></div>
-        <div class="swatch" style="background:#c5a059;" title="Mustard Gold"></div>
-        <div class="swatch" style="background:#6c4667;" title="Plum"></div>
-        <div class="swatch" style="background:#2f4c73;" title="Navy Blue"></div>
+        <div class="swatch-item">
+          <div class="swatch" style="background:#87ceeb;" title="Sky Blue"></div>
+          <span class="swatch-label">Sky Blue</span>
+        </div>
+        <div class="swatch-item">
+          <div class="swatch" style="background:#ffffff;" title="White"></div>
+          <span class="swatch-label">White</span>
+        </div>
       </div>
     </section>
 
-    <img class="floral-strip" src="floral-divider.png" alt="" />
+    <div class="floral-wrap">
+      <img class="floral-strip" src="floral-divider.png" alt="" />
+    </div>
 
     <!-- FOOTER -->
     <footer>
@@ -900,7 +1014,7 @@
     window.addEventListener('touchend', () => scratching = false);
     canvas.addEventListener('touchmove', scratch, { passive: true });
 
-    // 4. Photo Slider
+    // 4. Photo Slider (6 Photos)
     const slides = document.querySelectorAll('.slide');
     const dotsContainer = document.getElementById('dotsContainer');
     let current = 0;
